@@ -112,6 +112,11 @@ export function openJobCount(book: Book): number {
   return book.jobs.filter((j) => j.status === "open").length;
 }
 
+/** Count of jobs already resolved. */
+export function resolvedJobCount(book: Book): number {
+  return book.jobs.filter((j) => j.status === "resolved").length;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
