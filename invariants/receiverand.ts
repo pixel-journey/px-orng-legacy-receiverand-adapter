@@ -107,6 +107,11 @@ export function emptyBook(self: string): Book {
   return { self, jobs: [] };
 }
 
+/** Count of jobs still open. Cap is MAX_OPEN_JOBS. */
+export function openJobCount(book: Book): number {
+  return book.jobs.filter((j) => j.status === "open").length;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
