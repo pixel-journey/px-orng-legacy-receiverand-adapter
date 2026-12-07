@@ -133,6 +133,11 @@ export function isAllResolved(book: Book): boolean {
   return openJobCount(book) === 0;
 }
 
+/** True when at least one job is still open. */
+export function hasOpenJobs(book: Book): boolean {
+  return openJobCount(book) > 0;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
