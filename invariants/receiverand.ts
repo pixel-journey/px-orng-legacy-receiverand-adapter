@@ -122,6 +122,11 @@ export function isIdleBook(book: Book): boolean {
   return openJobCount(book) === 0;
 }
 
+/** True when the book has never opened a job. */
+export function isEmptyBook(book: Book): boolean {
+  return book.jobs.length === 0;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
