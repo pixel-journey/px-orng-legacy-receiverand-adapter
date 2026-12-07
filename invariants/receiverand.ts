@@ -117,6 +117,11 @@ export function resolvedJobCount(book: Book): number {
   return book.jobs.filter((j) => j.status === "resolved").length;
 }
 
+/** True when no jobs are still waiting for entropy. */
+export function isIdleBook(book: Book): boolean {
+  return openJobCount(book) === 0;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
