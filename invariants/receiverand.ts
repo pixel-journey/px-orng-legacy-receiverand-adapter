@@ -127,6 +127,12 @@ export function isEmptyBook(book: Book): boolean {
   return book.jobs.length === 0;
 }
 
+/** True when every job has resolved (false on an empty book). */
+export function isAllResolved(book: Book): boolean {
+  if (book.jobs.length === 0) return false;
+  return openJobCount(book) === 0;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
