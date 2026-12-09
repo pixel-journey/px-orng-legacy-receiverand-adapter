@@ -138,6 +138,11 @@ export function hasOpenJobs(book: Book): boolean {
   return openJobCount(book) > 0;
 }
 
+/** True when the caller string is exactly orng.wax. String compare only. */
+export function isOrngCaller(caller: string): boolean {
+  return caller === ORNG_ACCOUNT;
+}
+
 /** Unsigned receiverand-style body for educational client demos. Not broadcast. */
 export function unsignedReceiverandBody(args: {
   caller: string;
